@@ -234,6 +234,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
       ],
       equipment: [
         { title: "Panasonic Lumix S5IIX", subtitle: "Повнокадрова фото- та відеокамера" },
+        { title: "DJI Action 5 Pro", subtitle: "Екшн-камера для POV і динамічних кадрів" },
         { title: "DJI Air 3", subtitle: "Аерозйомка нерухомості та подій" },
         { title: "DJI Avata 2", subtitle: "Cinewhoop FPV-дрон" },
         { title: "DJI Avata 360", subtitle: "FPV-зйомка 360°" },
@@ -384,6 +385,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
       ],
       equipment: [
         { title: "Panasonic Lumix S5IIX", subtitle: "Pełnoklatkowy aparat foto i wideo" },
+        { title: "DJI Action 5 Pro", subtitle: "Kamera sportowa do ujęć POV i dynamiki" },
         { title: "DJI Air 3", subtitle: "Ujęcia lotnicze nieruchomości i wydarzeń" },
         { title: "DJI Avata 2", subtitle: "Dron FPV typu cinewhoop" },
         { title: "DJI Avata 360", subtitle: "Filmowanie FPV 360°" },
@@ -534,6 +536,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
       ],
       equipment: [
         { title: "Panasonic Lumix S5IIX", subtitle: "Full-frame photo & video camera" },
+        { title: "DJI Action 5 Pro", subtitle: "Action camera for POV and dynamic shots" },
         { title: "DJI Air 3", subtitle: "Real estate & event aerial drone" },
         { title: "DJI Avata 2", subtitle: "Cinewhoop FPV drone" },
         { title: "DJI Avata 360", subtitle: "360° FPV aerial filming" },
@@ -684,6 +687,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
       ],
       equipment: [
         { title: "Panasonic Lumix S5IIX", subtitle: "Полнокадровая фото- и видеокамера" },
+        { title: "DJI Action 5 Pro", subtitle: "Экшн-камера для POV и динамичных кадров" },
         { title: "DJI Air 3", subtitle: "Аэросъёмка недвижимости и событий" },
         { title: "DJI Avata 2", subtitle: "Cinewhoop FPV-дрон" },
         { title: "DJI Avata 360", subtitle: "FPV-съёмка 360°" },
