@@ -1,0 +1,62 @@
+"use client";
+
+import { useEffect, ReactNode } from "react";
+import Lenis from "lenis";
+import gsap from "gsap";
+import ScrollTrigger from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+export default function SmoothScroll({ children }: { children: ReactNode }) {
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.1,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: "vertical",
+      gestureOrientation: "vertical",
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 1.5,
+    });
+
+    lenis.on("scroll", ScrollTrigger.update);
+
+    const update = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+
+    gsap.ticker.add(update);
+    gsap.ticker.lagSmoothing(0);
+
+    // Smoothly handle anchor links (#about, #portfolio, etc.) with header offset
+    const handleAnchorClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest('a[href^="#"]') as HTMLAnchorElement | null;
+      if (!anchor) return;
+
+      const href = anchor.getAttribute("href");
+      if (!href) return;
+
+      e.preventDefault();
+      if (href === "#") {
+        lenis.scrollTo(0, { duration: 1.0 });
+        return;
+      }
+
+      const section = document.querySelector(href);
+      if (section instanceof HTMLElement) {
+        lenis.scrollTo(section, { offset: -72, duration: 1.0 });
+      }
+    };
+
+    document.addEventListener("click", handleAnchorClick);
+
+    return () => {
+      document.removeEventListener("click", handleAnchorClick);
+      gsap.ticker.remove(update);
+      lenis.destroy();
+    };
+  }, []);
+
+  return <>{children}</>;
+}
