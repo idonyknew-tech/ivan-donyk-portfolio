@@ -101,7 +101,7 @@ export default function About() {
           {/* Image Placeholder */}
           <div
             ref={imageRef}
-            className="w-full md:w-1/3 aspect-[4/5] rounded-3xl bg-surface relative overflow-hidden group"
+            className="w-full md:w-2/5 aspect-[4/5] md:aspect-auto md:self-stretch rounded-3xl bg-surface relative overflow-hidden group"
           >
             <div className="absolute inset-0 bg-gradient-to-br from-accent/20 to-transparent opacity-50 group-hover:opacity-100 transition-opacity duration-500" />
             <div className="absolute inset-[1px] rounded-3xl bg-background overflow-hidden">
