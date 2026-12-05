@@ -9,24 +9,33 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function SmoothScroll({ children }: { children: ReactNode }) {
   useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: "vertical",
-      gestureOrientation: "vertical",
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.5,
-    });
+    // Mobile browsers resize the viewport when the address bar hides/shows;
+    // without this, ScrollTrigger recalculates mid-scroll and the page jumps.
+    ScrollTrigger.config({ ignoreMobileResize: true });
 
-    lenis.on("scroll", ScrollTrigger.update);
+    // On touch devices use native scrolling — Lenis smoothing fights the
+    // native touch scroll and makes the page stutter/jump on phones.
+    const isTouch = window.matchMedia("(pointer: coarse)").matches;
+    const lenis = isTouch
+      ? null
+      : new Lenis({
+          duration: 1.1,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          orientation: "vertical",
+          gestureOrientation: "vertical",
+          smoothWheel: true,
+          wheelMultiplier: 1,
+        });
 
     const update = (time: number) => {
-      lenis.raf(time * 1000);
+      lenis?.raf(time * 1000);
     };
 
-    gsap.ticker.add(update);
-    gsap.ticker.lagSmoothing(0);
+    if (lenis) {
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add(update);
+      gsap.ticker.lagSmoothing(0);
+    }
 
     // Smoothly handle anchor links (#about, #portfolio, etc.) with header offset
     const handleAnchorClick = (e: MouseEvent) => {
@@ -39,13 +48,20 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
 
       e.preventDefault();
       if (href === "#") {
-        lenis.scrollTo(0, { duration: 1.0 });
+        if (lenis) lenis.scrollTo(0, { duration: 1.0 });
+        else window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
 
       const section = document.querySelector(href);
       if (section instanceof HTMLElement) {
-        lenis.scrollTo(section, { offset: -72, duration: 1.0 });
+        if (lenis) {
+          lenis.scrollTo(section, { offset: -72, duration: 1.0 });
+        } else {
+          const top =
+            section.getBoundingClientRect().top + window.scrollY - 72;
+          window.scrollTo({ top, behavior: "smooth" });
+        }
       }
     };
 
@@ -61,7 +77,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
       window.clearTimeout(refreshTimer);
       document.removeEventListener("click", handleAnchorClick);
       gsap.ticker.remove(update);
-      lenis.destroy();
+      lenis?.destroy();
     };
   }, []);
 
