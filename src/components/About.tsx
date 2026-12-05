@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Camera } from "lucide-react";
+
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 import { EASE, DURATION } from "@/lib/gsap-config";
@@ -105,18 +105,12 @@ export default function About() {
           >
             <div className="absolute inset-0 bg-gradient-to-br from-accent/20 to-transparent opacity-50 group-hover:opacity-100 transition-opacity duration-500" />
             <div className="absolute inset-[1px] rounded-3xl bg-background overflow-hidden">
+              <img
+                src="./images/portrait.jpg"
+                alt={t.about.photoTitle}
+                className="absolute inset-0 w-full h-full object-cover"
+              />
               <div className="absolute inset-0 bg-accent/5 group-hover:bg-accent/0 transition-colors duration-500 z-10" />
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
-                <div className="w-16 h-16 rounded-2xl bg-accent/10 border border-accent/25 flex items-center justify-center text-accent">
-                  <Camera size={28} />
-                </div>
-                <p className="text-sm font-semibold text-neutral-300">
-                  {t.about.photoTitle}
-                </p>
-                <p className="text-xs text-neutral-500 max-w-[190px]">
-                  {t.about.photoHint}
-                </p>
-              </div>
             </div>
           </div>
         </div>
