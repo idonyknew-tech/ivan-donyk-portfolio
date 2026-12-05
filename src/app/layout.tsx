@@ -15,6 +15,24 @@ export const metadata: Metadata = {
       "Фоторепортажі, відео, дрон-зйомка нерухомості й архітектури (ULC A2), FPV, подкасти та стріми у Варшаві.",
     type: "website",
     locale: "uk_UA",
+    url: "https://idonyknew-tech.github.io/ivan-donyk-portfolio/",
+    images: [
+      {
+        url: "https://idonyknew-tech.github.io/ivan-donyk-portfolio/images/og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Іван Доник — фотограф, відеограф та оператор дрона у Варшаві",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Іван Доник — Фотограф, відеограф та оператор дрона (CopterGeek)",
+    description:
+      "Фоторепортажі, відео, дрон-зйомка нерухомості й архітектури (ULC A2), FPV, подкасти та стріми у Варшаві.",
+    images: [
+      "https://idonyknew-tech.github.io/ivan-donyk-portfolio/images/og.jpg",
+    ],
   },
 };
 
