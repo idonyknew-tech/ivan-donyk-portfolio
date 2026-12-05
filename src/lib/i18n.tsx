@@ -99,6 +99,12 @@ type TranslationDict = {
     note: string;
     cta: string;
   };
+  process: {
+    titleStart: string;
+    titleAccent: string;
+    subtitle: string;
+    steps: { title: string; desc: string }[];
+  };
   contact: {
     titleStart: string;
     titleAccent: string;
@@ -264,6 +270,17 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
       ],
       note: "Потрібна інша задача? Напишіть — порахую індивідуально.",
       cta: "Запитати ціну",
+    },
+    process: {
+      titleStart: "Як це",
+      titleAccent: "працює",
+      subtitle: "Прозорий процес без сюрпризів у ціні.",
+      steps: [
+        { title: "Запит і оцінка", desc: "Опишіть задачу — за 24 години повернуся з точною ціною. Оцінка безкоштовна і ні до чого не зобов'язує." },
+        { title: "Бронювання дати", desc: "Завдаток 30–50% фіксує дату і ціну. Решта — тільки після здачі готового матеріалу." },
+        { title: "Зйомка", desc: "Приїжджаю з усією технікою і працюємо за планом. Для дрона сам стежу за погодою — у разі нельотної переносимо безкоштовно." },
+        { title: "Здача", desc: "Готові фото і відео у погоджений термін. У ціні 1–2 раунди правок і фактура." },
+      ],
     },
     contact: {
       titleStart: "Зв'яжіться зі",
@@ -431,6 +448,17 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
       note: "Inne zadanie? Napisz — wycenię indywidualnie.",
       cta: "Zapytaj o cenę",
     },
+    process: {
+      titleStart: "Jak to",
+      titleAccent: "działa",
+      subtitle: "Przejrzysty proces, bez niespodzianek w cenie.",
+      steps: [
+        { title: "Zapytanie i wycena", desc: "Opisz zadanie — w 24 godziny wrócę z dokładną ceną. Wycena jest bezpłatna i do niczego nie zobowiązuje." },
+        { title: "Rezerwacja terminu", desc: "Zaliczka 30–50% rezerwuje termin i cenę. Reszta dopiero po oddaniu gotowego materiału." },
+        { title: "Sesja / nagrania", desc: "Przyjeżdżam z całym sprzętem i pracujemy według planu. Przy dronie sam pilnuję pogody — przy nielotnej przenosimy bezpłatnie." },
+        { title: "Oddanie materiału", desc: "Gotowe zdjęcia i filmy w ustalonym terminie. W cenie 1–2 rundy poprawek i faktura." },
+      ],
+    },
     contact: {
       titleStart: "Skontaktuj się ze",
       titleAccent: "mną",
@@ -597,6 +625,17 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
       note: "Something else in mind? Message me for a custom quote.",
       cta: "Ask for a quote",
     },
+    process: {
+      titleStart: "How it",
+      titleAccent: "works",
+      subtitle: "A transparent process with no price surprises.",
+      steps: [
+        { title: "Request & quote", desc: "Describe your task — within 24 hours I'll come back with an exact price. The quote is free and non-binding." },
+        { title: "Booking the date", desc: "A 30–50% deposit locks in the date and the price. The rest is due only after delivery." },
+        { title: "The shoot", desc: "I arrive with all the gear and we follow the plan. For drone work I watch the weather myself — if it's not flyable, we reschedule for free." },
+        { title: "Delivery", desc: "Finished photos and video by the agreed deadline. 1–2 revision rounds and an invoice included." },
+      ],
+    },
     contact: {
       titleStart: "Get in",
       titleAccent: "touch",
@@ -762,6 +801,17 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
       ],
       note: "Нужна другая задача? Напишите — посчитаю индивидуально.",
       cta: "Спросить цену",
+    },
+    process: {
+      titleStart: "Как это",
+      titleAccent: "работает",
+      subtitle: "Прозрачный процесс без сюрпризов в цене.",
+      steps: [
+        { title: "Запрос и оценка", desc: "Опишите задачу — за 24 часа вернусь с точной ценой. Оценка бесплатная и ни к чему не обязывает." },
+        { title: "Бронирование даты", desc: "Задаток 30–50% фиксирует дату и цену. Остаток — только после сдачи готового материала." },
+        { title: "Съёмка", desc: "Приезжаю со всей техникой и работаем по плану. Для дрона сам слежу за погодой — при нелётной переносим бесплатно." },
+        { title: "Сдача", desc: "Готовые фото и видео в согласованный срок. В цене 1–2 раунда правок и фактура." },
+      ],
     },
     contact: {
       titleStart: "Свяжитесь со",
