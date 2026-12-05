@@ -35,6 +35,7 @@ export default function Contact() {
           trigger: sectionRef.current,
           start: "top 82%",
           toggleActions: "play none none none",
+          once: true,
         },
       });
 

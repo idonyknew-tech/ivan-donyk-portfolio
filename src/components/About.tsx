@@ -23,6 +23,7 @@ export default function About() {
           trigger: sectionRef.current,
           start: "top 82%",
           toggleActions: "play none none none",
+          once: true,
         },
       });
 

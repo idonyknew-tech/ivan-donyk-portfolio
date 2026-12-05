@@ -37,50 +37,62 @@ export default function Skills() {
           trigger: sectionRef.current,
           start: "top 82%",
           toggleActions: "play none none none",
+          once: true,
         },
       });
 
-      tl.from(titleRef.current, {
-        y: 24,
-        opacity: 0,
-        duration: DURATION.base,
-        ease: EASE,
-        clearProps: "transform",
-      })
-        .from(
+      tl.fromTo(
+        titleRef.current,
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: DURATION.base,
+          ease: EASE,
+          clearProps: "transform",
+          immediateRender: false,
+        }
+      )
+        .fromTo(
           cardsRef.current?.children || [],
+          { y: 20, opacity: 0, scale: 0.96 },
           {
-            y: 20,
-            opacity: 0,
-            scale: 0.96,
+            y: 0,
+            opacity: 1,
+            scale: 1,
             stagger: 0.04,
             duration: DURATION.fast,
             ease: EASE,
             clearProps: "transform",
+            immediateRender: false,
           },
           "-=0.45"
         )
-        .from(
+        .fromTo(
           eqTitleRef.current,
+          { y: 24, opacity: 0 },
           {
-            y: 24,
-            opacity: 0,
+            y: 0,
+            opacity: 1,
             duration: DURATION.base,
             ease: EASE,
             clearProps: "transform",
+            immediateRender: false,
           },
           "-=0.2"
         )
-        .from(
+        .fromTo(
           eqCardsRef.current?.children || [],
+          { y: 20, opacity: 0, scale: 0.96 },
           {
-            y: 20,
-            opacity: 0,
-            scale: 0.96,
+            y: 0,
+            opacity: 1,
+            scale: 1,
             stagger: 0.04,
             duration: DURATION.fast,
             ease: EASE,
             clearProps: "transform",
+            immediateRender: false,
           },
           "-=0.45"
         );

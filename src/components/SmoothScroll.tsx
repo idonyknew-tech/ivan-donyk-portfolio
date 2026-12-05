@@ -51,7 +51,14 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
 
     document.addEventListener("click", handleAnchorClick);
 
+    // Recalculate trigger positions once everything (fonts/images) is loaded
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener("load", onLoad);
+    const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 800);
+
     return () => {
+      window.removeEventListener("load", onLoad);
+      window.clearTimeout(refreshTimer);
       document.removeEventListener("click", handleAnchorClick);
       gsap.ticker.remove(update);
       lenis.destroy();
