@@ -15,6 +15,7 @@ export default function Header() {
     { id: "hero", name: t.nav.home, href: "#" },
     { id: "about", name: t.nav.about, href: "#about" },
     { id: "portfolio", name: t.nav.projects, href: "#portfolio" },
+    { id: "services", name: t.nav.services, href: "#services" },
     { id: "skills", name: t.nav.skills, href: "#skills" },
     { id: "contact", name: t.nav.contact, href: "#contact" },
   ];

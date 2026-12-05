@@ -37,6 +37,7 @@ type TranslationDict = {
     about: string;
     projects: string;
     skills: string;
+    services: string;
     contact: string;
     cta: string;
     openMenu: string;
@@ -90,6 +91,14 @@ type TranslationDict = {
     items: { title: string; subtitle: string }[];
     equipment: { title: string; subtitle: string }[];
   };
+  services: {
+    titleStart: string;
+    titleAccent: string;
+    subtitle: string;
+    items: { title: string; desc: string; price: string }[];
+    note: string;
+    cta: string;
+  };
   contact: {
     titleStart: string;
     titleAccent: string;
@@ -124,6 +133,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
       about: "Про мене",
       projects: "Проєкти",
       skills: "Навички",
+      services: "Послуги",
       contact: "Контакти",
       cta: "Написати мені",
       openMenu: "Відкрити меню",
@@ -241,6 +251,20 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
         { title: "GEPRC Vapor D6 (FPV)", subtitle: "Кастомний FPV-дрон для динамічних кадрів" },
       ],
     },
+    services: {
+      titleStart: "Мої",
+      titleAccent: "Послуги",
+      subtitle: "Зйомка і монтаж під ключ — Варшава і вся Польща. Ціни стартові, точну вартість рахую під задачу.",
+      items: [
+        { title: "Нерухомість з дрона", desc: "Фото і відео будинків, квартир і ділянок з повітря. Ліцензований пілот A2.", price: "від 500 zł" },
+        { title: "Події", desc: "Фоторепортаж і відео з конференцій, церемоній та фірмових подій.", price: "від 800 zł" },
+        { title: "FPV / динаміка", desc: "Динамічні FPV-прольоти для бізнесу, спорту й реклами. One-take всередині приміщень.", price: "від 800 zł" },
+        { title: "Фотосесії", desc: "Портрети, сімейні та бізнес-сесії. Студійне світло і локації.", price: "від 500 zł" },
+        { title: "Монтаж відео", desc: "Рілси з субтитрами, YouTube, корпоративні фільми. DaVinci Resolve.", price: "від 100 zł" },
+      ],
+      note: "Потрібна інша задача? Напишіть — порахую індивідуально.",
+      cta: "Запитати ціну",
+    },
     contact: {
       titleStart: "Зв'яжіться зі",
       titleAccent: "мною",
@@ -275,6 +299,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
       about: "O mnie",
       projects: "Projekty",
       skills: "Umiejętności",
+      services: "Usługi",
       contact: "Kontakt",
       cta: "Napisz do mnie",
       openMenu: "Otwórz menu",
@@ -392,6 +417,20 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
         { title: "GEPRC Vapor D6 (FPV)", subtitle: "Dron FPV do dynamicznych ujęć" },
       ],
     },
+    services: {
+      titleStart: "Moje",
+      titleAccent: "Usługi",
+      subtitle: "Zdjęcia, film i montaż pod klucz — Warszawa i cała Polska. Ceny startowe, dokładną wycenę przygotuję pod konkretne zadanie.",
+      items: [
+        { title: "Nieruchomości z drona", desc: "Zdjęcia i filmy domów, mieszkań i działek z powietrza. Licencjonowany pilot A2.", price: "od 500 zł" },
+        { title: "Wydarzenia", desc: "Reportaż zdjęciowy i film z konferencji, ceremonii i eventów firmowych.", price: "od 800 zł" },
+        { title: "FPV / dynamika", desc: "Dynamiczne przeloty FPV dla biznesu, sportu i reklamy. One-take we wnętrzach.", price: "od 800 zł" },
+        { title: "Sesje zdjęciowe", desc: "Portrety, sesje rodzinne i biznesowe. Światło studyjne i plenery.", price: "od 500 zł" },
+        { title: "Montaż wideo", desc: "Rolki z napisami, YouTube, filmy firmowe. DaVinci Resolve.", price: "od 100 zł" },
+      ],
+      note: "Inne zadanie? Napisz — wycenię indywidualnie.",
+      cta: "Zapytaj o cenę",
+    },
     contact: {
       titleStart: "Skontaktuj się ze",
       titleAccent: "mną",
@@ -426,6 +465,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
       about: "About",
       projects: "Projects",
       skills: "Skills",
+      services: "Services",
       contact: "Contact",
       cta: "Get in touch",
       openMenu: "Open menu",
@@ -543,6 +583,20 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
         { title: "GEPRC Vapor D6 (FPV)", subtitle: "Custom FPV drone for dynamic shots" },
       ],
     },
+    services: {
+      titleStart: "My",
+      titleAccent: "Services",
+      subtitle: "Photo, video and editing, end to end — Warsaw and across Poland. Starting prices; the exact quote depends on the task.",
+      items: [
+        { title: "Real estate drone", desc: "Aerial photo and video of houses, apartments and plots. Licensed A2 pilot.", price: "from 500 zł" },
+        { title: "Events", desc: "Photo reportage and video of conferences, ceremonies and corporate events.", price: "from 800 zł" },
+        { title: "FPV / dynamic", desc: "Dynamic FPV fly-throughs for business, sport and advertising. Indoor one-takes.", price: "from 800 zł" },
+        { title: "Photo sessions", desc: "Portraits, family and business sessions. Studio lighting and locations.", price: "from 500 zł" },
+        { title: "Video editing", desc: "Reels with captions, YouTube, corporate films. DaVinci Resolve.", price: "from 100 zł" },
+      ],
+      note: "Something else in mind? Message me for a custom quote.",
+      cta: "Ask for a quote",
+    },
     contact: {
       titleStart: "Get in",
       titleAccent: "touch",
@@ -577,6 +631,7 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
       about: "Обо мне",
       projects: "Проекты",
       skills: "Навыки",
+      services: "Услуги",
       contact: "Контакты",
       cta: "Написать мне",
       openMenu: "Открыть меню",
@@ -693,6 +748,20 @@ export const TRANSLATIONS: Record<Language, TranslationDict> = {
         { title: "DJI Avata 360", subtitle: "FPV-съёмка 360°" },
         { title: "GEPRC Vapor D6 (FPV)", subtitle: "Кастомный FPV-дрон для динамичных кадров" },
       ],
+    },
+    services: {
+      titleStart: "Мои",
+      titleAccent: "Услуги",
+      subtitle: "Съёмка и монтаж под ключ — Варшава и вся Польша. Цены стартовые, точную стоимость считаю под задачу.",
+      items: [
+        { title: "Недвижимость с дрона", desc: "Фото и видео домов, квартир и участков с воздуха. Лицензированный пилот A2.", price: "от 500 zł" },
+        { title: "Мероприятия", desc: "Фоторепортаж и видео с конференций, церемоний и корпоративных событий.", price: "от 800 zł" },
+        { title: "FPV / динамика", desc: "Динамичные FPV-пролёты для бизнеса, спорта и рекламы. One-take в помещениях.", price: "от 800 zł" },
+        { title: "Фотосессии", desc: "Портреты, семейные и бизнес-сессии. Студийный свет и локации.", price: "от 500 zł" },
+        { title: "Монтаж видео", desc: "Рилсы с субтитрами, YouTube, корпоративные фильмы. DaVinci Resolve.", price: "от 100 zł" },
+      ],
+      note: "Нужна другая задача? Напишите — посчитаю индивидуально.",
+      cta: "Спросить цену",
     },
     contact: {
       titleStart: "Свяжитесь со",
