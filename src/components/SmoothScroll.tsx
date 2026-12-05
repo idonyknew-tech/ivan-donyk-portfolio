@@ -72,9 +72,21 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     window.addEventListener("load", onLoad);
     const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 800);
 
+    // Language switch changes text lengths and section heights, so trigger
+    // positions computed for the previous language go stale (sections can
+    // stay hidden / fire at the wrong scroll point). Refresh after re-render.
+    let langRefreshTimer = 0;
+    const onLangChange = () => {
+      window.clearTimeout(langRefreshTimer);
+      langRefreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 60);
+    };
+    window.addEventListener("portfolio-lang-change", onLangChange);
+
     return () => {
       window.removeEventListener("load", onLoad);
+      window.removeEventListener("portfolio-lang-change", onLangChange);
       window.clearTimeout(refreshTimer);
+      window.clearTimeout(langRefreshTimer);
       document.removeEventListener("click", handleAnchorClick);
       gsap.ticker.remove(update);
       lenis?.destroy();

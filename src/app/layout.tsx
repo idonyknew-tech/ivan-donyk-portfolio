@@ -6,30 +6,30 @@ import Preloader from "@/components/Preloader";
 import { LanguageProvider } from "@/lib/i18n";
 
 export const metadata: Metadata = {
-  title: "Іван Доник — Фотограф, відеограф та оператор дрона у Варшаві",
+  title: "Ivan Donyk — Photographer, Videographer & Drone Operator in Warsaw",
   description:
-    "Портфоліо Івана Доника у Варшаві (Польща): фоторепортажі та сесії, відеозйомка і монтаж, дрон-зйомка (ліцензія A2, ULC, CopterGeek), FPV, подкасти та прямі трансляції.",
+    "Portfolio of Ivan Donyk in Warsaw, Poland: event photography and sessions, video production and editing, drone aerials (ULC A2 license, CopterGeek), FPV, podcasts and livestreams.",
   openGraph: {
-    title: "Іван Доник — Фотограф, відеограф та оператор дрона (CopterGeek)",
+    title: "Ivan Donyk — Photographer, Videographer & Drone Operator (CopterGeek)",
     description:
-      "Фоторепортажі, відео, дрон-зйомка нерухомості й архітектури (ULC A2), FPV, подкасти та стріми у Варшаві.",
+      "Event photography, video, drone & FPV aerials for real estate and architecture (ULC A2), podcasts and livestreams in Warsaw.",
     type: "website",
-    locale: "uk_UA",
+    locale: "en_US",
     url: "https://idonyknew-tech.github.io/ivan-donyk-portfolio/",
     images: [
       {
         url: "https://idonyknew-tech.github.io/ivan-donyk-portfolio/images/og.jpg",
         width: 1200,
         height: 630,
-        alt: "Іван Доник — фотограф, відеограф та оператор дрона у Варшаві",
+        alt: "Ivan Donyk — photographer, videographer and drone operator in Warsaw",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Іван Доник — Фотограф, відеограф та оператор дрона (CopterGeek)",
+    title: "Ivan Donyk — Photographer, Videographer & Drone Operator (CopterGeek)",
     description:
-      "Фоторепортажі, відео, дрон-зйомка нерухомості й архітектури (ULC A2), FPV, подкасти та стріми у Варшаві.",
+      "Event photography, video, drone & FPV aerials for real estate and architecture (ULC A2), podcasts and livestreams in Warsaw.",
     images: [
       "https://idonyknew-tech.github.io/ivan-donyk-portfolio/images/og.jpg",
     ],

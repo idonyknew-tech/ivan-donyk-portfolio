@@ -139,7 +139,13 @@ export default function Portfolio() {
 
         <div
           ref={cardsRef}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          className={
+            filteredProjects.length === 1
+              ? "grid grid-cols-1 max-w-md mx-auto gap-8"
+              : filteredProjects.length === 2
+                ? "grid grid-cols-1 md:grid-cols-2 max-w-3xl mx-auto gap-8"
+                : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          }
         >
           {filteredProjects.map((project) => (
             <div

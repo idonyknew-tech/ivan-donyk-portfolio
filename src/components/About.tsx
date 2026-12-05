@@ -83,14 +83,14 @@ export default function About() {
 
             <div
               ref={statsRef}
-              className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-border/50"
+              className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 pt-6 border-t border-border/50"
             >
               {t.about.facts.map((fact) => (
-                <div key={fact.value}>
-                  <p className="text-2xl md:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-br from-white to-neutral-400 mb-1">
+                <div key={fact.value} className="min-w-0">
+                  <p className="text-lg md:text-xl font-black leading-tight break-words text-transparent bg-clip-text bg-gradient-to-br from-white to-neutral-400 mb-1">
                     {fact.value}
                   </p>
-                  <p className="text-xs font-medium text-neutral-400 uppercase tracking-wider">
+                  <p className="text-xs font-medium text-neutral-400 uppercase tracking-wider break-words">
                     {fact.label}
                   </p>
                 </div>

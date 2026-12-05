@@ -28,12 +28,12 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="min-h-svh flex flex-col justify-center items-center text-center px-4 relative overflow-hidden pt-20">
+    <section className="min-h-svh flex flex-col justify-center items-center text-center px-4 relative overflow-hidden pt-24 pb-28">
       {/* Premium Background glow effect */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-accent/10 rounded-full blur-[150px] -z-10 pointer-events-none mix-blend-screen" />
       <div className="absolute top-1/3 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-white/5 rounded-full blur-[100px] -z-10 pointer-events-none mix-blend-screen" />
 
-      <div ref={containerRef} className="max-w-4xl mx-auto space-y-10 z-10">
+      <div ref={containerRef} className="max-w-4xl mx-auto space-y-6 sm:space-y-10 z-10">
         <div className="hero-element inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface border border-border text-sm font-medium text-neutral-300 mb-4 backdrop-blur-sm">
           <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
           {t.hero.badge}
